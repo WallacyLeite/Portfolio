@@ -1,0 +1,20 @@
+
+# 🧮 BMI Calculator
+
+A simple **BMI (Body Mass Index)** calculator built with **HTML + CSS + JavaScript**.  
+The user enters their **weight** and **height**, and the app calculates the BMI and shows the classification:
+
+- **BMI < 18.5** → Underweight  
+- **18.5 to 24.9** → Normal weight  
+- **25 to 29.9** → Overweight  
+- **≥ 30** → Obesity  
+
+---
+
+## 🚀 Live Demo
+
+👉 Access online via GitHub Pages:  
+[https://https://github.com/WallacyLeite/Portfolio]
+
+---
+
