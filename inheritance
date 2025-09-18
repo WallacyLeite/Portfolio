@@ -1,0 +1,108 @@
+// Classe BASE "casa"
+
+// Definicao da Classe "casa"
+class Casa {
+
+
+// Qualquer definicao de calsse precisa ter um construtor.// Construtor define as propriedades da classe.
+
+// o "this." faz a ligacao da propriedade daquele objeto com valor.
+
+constructor (cor, numQuarto, temGaragem) {
+    //Propriedade privada utilizando convencao "underscore".
+    this._cor = cor;
+    this._numQuarto = numQuarto;
+    this._temGaragem = temGaragem;
+
+    }
+     
+
+  // Metodos getters e setter para acessar e modificar as propriedades. Eu so vou conseguir acessar as propriedades encapsuladas assim.
+    get cor(){
+        return this._cor;
+
+    }
+    set cor(novaCor) {
+        this._cor = novaCor;
+
+    }
+
+     get numQuarto(){
+        return this._numQuarto;
+
+    }
+    set numQuarto(novoNumQuarto) {
+        this._numQuarto = novoNumQuarto;
+
+    }
+
+     get temGaragem(){
+        return this._temGaragem;
+
+    }
+    set temGaragem(novoTemGaragem) {
+        this._temGaragem = novoTemGaragem;
+
+    }
+
+
+// metodo para descrever casa, eu posso passar ou nao parametros.
+descrever () {
+
+    let descricao =`esta casa é de cor ${this._cor}, tem ${this._numQuarto} quarto(s)...`;
+    if (this._temGaragem) {
+        descricao += `e tem uma garagem`;
+    }
+    else {
+        descricao += `nao tem garagem`;
+    }
+    return descricao;
+}
+
+}
+
+// A heranca vai criar uma relacao de " é um ..."
+// Classe DERIVADA "CasaLuxuosa", ela vai herdar de ''CASA''
+// Extends vai servir como um extensor para a classe "casa "base
+class CasaLuxuosa extends Casa {
+    constructor(cor, numeroDeQuartos, temGaragem, temPiscina) {
+
+        //Chama o construto de classe base
+        super(cor, numeroDeQuartos, temGaragem);
+        //Propriedade adcional
+        this._temPiscina = temPiscina
+    }
+
+    //Getter e setter para a nova propriedade
+    get temPiscina() {
+        return this._temPiscina;
+    }
+    set temPiscina(novoTemPiscina) {
+        this._temPiscina = novoTemPiscina
+    }
+
+    //Sobrescrita do metodo descrever para incluir a piscina
+    descrever () {
+
+    let descricao = super.descrever(); //Chama o metodo descrever de classe base
+    if (this._temPiscina) {
+        descricao += "Tambem tem uma piscina";
+    }
+    else {
+        descricao += "Nao tem piscina";
+    }
+    return descricao;
+}
+}
+
+
+
+
+//Criacao de objetos (Instancias das classes)
+const minhaCasa = new Casa("verde", 3, true);
+const casaLuxuosa = new CasaLuxuosa("branca", 5, true, true);
+
+// Manipulacao dos objetos e exibicao das descricoes
+console.log(minhaCasa.descrever());
+console.log(casaLuxuosa.descrever ());
+
